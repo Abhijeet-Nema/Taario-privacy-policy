@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <meta
+      name="description"
+      content="Learn how Taario accesses, processes, and stores notification information on your device."
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="./taario_logo_transparent.png"
+      media="(prefers-color-scheme: light)"
+    />
+    <title>Privacy Policy — Taario</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --page: #f7f8fc;
+        --paper: #fff;
+        --paper-soft: #f0f1f7;
+        --ink: #20243a;
+        --muted: #777d91;
+        --line: #e8eaf1;
+        --brand: #6558c9;
+        --brand-dark: #5144ad;
+        --brand-soft: #e2deff;
+        --note: #f6f4ff;
+        --note-line: #d8d1ff;
+        --content-width: 1160px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 24px;
+      }
+      body {
+        margin: 0;
+        min-width: 320px;
+        background: var(--page);
+        color: var(--ink);
+        font-size: 16px;
+        line-height: 1.72;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: var(--brand-dark);
+        text-underline-offset: 3px;
+      }
+      a:hover {
+        color: var(--brand);
+      }
+      a:focus-visible {
+        outline: 3px solid #a99ff3;
+        outline-offset: 4px;
+        border-radius: 3px;
+      }
+      .site-header {
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.88);
+      }
+      .header-inner {
+        width: min(100% - 40px, var(--content-width));
+        min-height: 76px;
+        margin-inline: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .brand-lockup img {
+        display: block;
+        width: 50px;
+        height: 50px;
+        object-fit: contain;
+      }
+      .brand-name {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+      .header-label {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 550;
+      }
+      .page-shell {
+        width: min(100% - 40px, var(--content-width));
+        margin: 0 auto;
+      }
+      .intro {
+        padding: clamp(42px, 7vw, 78px) 0 34px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 16px;
+        color: var(--brand-dark);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .eyebrow::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--brand);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h1 {
+        max-width: 760px;
+        margin-bottom: 13px;
+        font-size: clamp(36px, 5.4vw, 56px);
+        line-height: 1.08;
+        letter-spacing: -0.055em;
+      }
+      .intro-copy {
+        max-width: 690px;
+        margin-bottom: 20px;
+        color: #565d73;
+        font-size: clamp(16px, 2vw, 18px);
+        line-height: 1.7;
+      }
+      .updated {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 225px minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 68px);
+        align-items: start;
+        padding-bottom: 72px;
+      }
+      .toc {
+        position: sticky;
+        top: 24px;
+        padding: 20px 16px 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .toc h2 {
+        margin: 0 0 10px 8px;
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .toc ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .toc a {
+        display: block;
+        min-height: 37px;
+        padding: 7px 8px;
+        border-radius: 7px;
+        color: #535a70;
+        font-size: 13px;
+        line-height: 1.45;
+        text-decoration: none;
+      }
+      .toc a:hover {
+        background: var(--paper-soft);
+        color: var(--brand-dark);
+      }
+      .policy {
+        min-width: 0;
+        padding: clamp(24px, 5vw, 52px);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--paper);
+        box-shadow: 0 14px 40px rgba(32, 36, 58, 0.035);
+      }
+      .policy section + section {
+        margin-top: 37px;
+        padding-top: 32px;
+        border-top: 1px solid var(--line);
+      }
+      .policy h2 {
+        margin-bottom: 13px;
+        font-size: clamp(20px, 2.4vw, 23px);
+        line-height: 1.3;
+        letter-spacing: -0.025em;
+      }
+      .policy h3 {
+        margin: 23px 0 8px;
+        font-size: 16px;
+        line-height: 1.45;
+      }
+      .policy p {
+        margin-bottom: 13px;
+        color: #50576c;
+      }
+      .policy p:last-child {
+        margin-bottom: 0;
+      }
+      .policy ul {
+        margin: 10px 0 15px;
+        padding-left: 22px;
+        color: #50576c;
+      }
+      .policy li {
+        padding-left: 3px;
+        margin: 6px 0;
+      }
+      .policy strong {
+        color: var(--ink);
+        font-weight: 650;
+      }
+      .callout {
+        margin: 18px 0 0;
+        padding: 16px 18px;
+        border: 1px solid var(--note-line);
+        border-radius: 11px;
+        background: var(--note);
+        color: #45405f;
+      }
+      .callout p {
+        margin: 0;
+        color: inherit;
+      }
+      .post-callout-text {
+        margin-top: 8px;
+      }
+      .callout strong {
+        color: #352b74;
+      }
+      .permission-list {
+        padding: 0 !important;
+        list-style: none;
+      }
+      .permission-list li {
+        margin: 11px 0;
+        padding: 0 0 11px;
+        border-bottom: 1px solid var(--line);
+      }
+      .permission-list li:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border: 0;
+      }
+      .contact-card {
+        margin-top: 15px;
+        padding: 17px 19px;
+        border-radius: 11px;
+        background: var(--paper-soft);
+      }
+      .contact-card p + p {
+        margin-top: 6px;
+      }
+      .site-footer {
+        border-top: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .footer-inner {
+        width: min(100% - 40px, var(--content-width));
+        min-height: 76px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .footer-brand {
+        color: var(--ink);
+        font-weight: 500;
+        margin: auto;
+        font-size: 18px;
+      }
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 18px;
+        }
+        .toc {
+          position: static;
+          padding: 16px;
+        }
+        .toc ol {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          column-gap: 8px;
+        }
+        .toc a {
+          min-height: 40px;
+        }
+        .policy {
+          border-radius: 15px;
+        }
+      }
+      @media (max-width: 560px) {
+        body {
+          font-size: 15px;
+          line-height: 1.7;
+        }
+        .header-inner,
+        .page-shell,
+        .footer-inner {
+          width: min(100% - 32px, var(--content-width));
+        }
+        .header-inner {
+          min-height: 66px;
+        }
+        .brand-lockup {
+          gap: 8px;
+        }
+        .brand-lockup img {
+          width: 42px;
+          height: 42px;
+        }
+        .brand-name {
+          font-size: 19px;
+        }
+        .header-label {
+          font-size: 12px;
+        }
+        .intro {
+          padding: 43px 0 25px;
+        }
+        h1 {
+          font-size: clamp(35px, 10vw, 43px);
+        }
+        .intro-copy {
+          font-size: 16px;
+        }
+        .layout {
+          padding-bottom: 46px;
+        }
+        .toc {
+          padding: 14px 12px 12px;
+        }
+        .toc ol {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .toc a {
+          min-height: 38px;
+          padding-block: 8px;
+        }
+        .policy {
+          padding: 23px 20px;
+          border-radius: 13px;
+        }
+        .policy section + section {
+          margin-top: 29px;
+          padding-top: 25px;
+        }
+        .policy h2 {
+          font-size: 20px;
+        }
+        .footer-inner {
+          min-height: 72px;
+          align-items: flex-start;
+          justify-content: center;
+          flex-direction: column;
+          gap: 2px;
+          padding-block: 14px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a
+          class="brand-lockup"
+          href="#top"
+          aria-label="Taario Privacy Policy home"
+        >
+          <img
+            src="./taario_logo_transparent.png"
+            alt=""
+            width="50"
+            height="50"
+          />
+          <span class="brand-name">Taario</span>
+        </a>
+        <span class="header-label">Privacy Policy</span>
+      </div>
+    </header>
+
+    <main id="top" class="page-shell">
+      <div class="intro">
+        <p class="eyebrow">Your privacy, clearly explained</p>
+        <h1>Privacy Policy</h1>
+        <p class="intro-copy">
+          Taario helps you manage and filter notifications on your Android
+          device. This page explains what the app can access, what it keeps on
+          your device, and what happens to that information.
+        </p>
+        <p class="updated">Last updated: December 7, 2026</p>
+      </div>
+
+      <div class="layout">
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>
+            <li><a href="#about">About Taario</a></li>
+            <li><a href="#information">Information the app accesses</a></li>
+            <li>
+              <a href="#notifications">Notification access and processing</a>
+            </li>
+            <li><a href="#storage">On-device storage and retention</a></li>
+            <li><a href="#sharing">Collection and sharing</a></li>
+            <li><a href="#services">Third-party services</a></li>
+            <li><a href="#permissions">Permissions</a></li>
+            <li><a href="#children">Children's privacy</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#changes">Policy changes</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ol>
+        </nav>
+
+        <article class="policy">
+          <section id="about">
+            <h2>1. About Taario</h2>
+            <p>
+              Taario is an Android notification filtering app. It can apply
+              rules and preferences you choose, organize notification history,
+              and show summaries to help you manage interruptions. Filtering and
+              classification are performed on your device.
+            </p>
+          </section>
+
+          <section id="information">
+            <h2>2. Information the app accesses</h2>
+            <p>
+              When you grant Notification Access, Taario can read notifications
+              posted on your device so it can apply your settings and show your
+              inbox. Depending on what the other app includes, Taario may access
+              and store:
+            </p>
+            <ul>
+              <li>Notification title and message text.</li>
+              <li>
+                The source app's name and package identifier, and notification
+                timestamps and system identifiers.
+              </li>
+              <li>
+                Notification category, channel and status information, and
+                available action labels.
+              </li>
+              <li>
+                A small image thumbnail when the notification provides an image.
+              </li>
+            </ul>
+            <p>
+              Taario also stores information you create or choose, such as
+              filtering rules, app exclusions, filtering preferences, theme
+              choice, and notification retention setting. It derives local
+              counts and categories for the app's analytics screens. These
+              summaries are calculated from notification records on your device.
+            </p>
+            <p>
+              The exact notification information available depends on the source
+              app and Android version. Taario ignores some ongoing notifications
+              and certain call and clock notifications.
+            </p>
+          </section>
+
+          <section id="notifications">
+            <h2>3. Notification access and processing</h2>
+            <p>
+              Notification Access is an optional Android system permission that
+              you turn on in Android Settings. While it is enabled, Android
+              delivers notification information to Taario. Taario processes that
+              information on your device to filter notifications, maintain the
+              inbox, and calculate summaries.
+            </p>
+            <div class="callout">
+              <p>
+                <strong>Your notification content stays on your device.</strong>
+                Taario processes notifications and runs its bundled
+                classification model locally. Taario does not upload
+                notification content to its servers.
+              </p>
+            </div>
+            <p class="post-callout-text">
+              Notification access can be turned off at any time in Android
+              Settings. Turning it off stops Taario from receiving new
+              notifications for processing; it does not by itself erase history
+              already saved in the app.
+            </p>
+          </section>
+
+          <section id="storage">
+            <h2>4. On-device storage and retention</h2>
+            <p>
+              Taario stores notification records and app settings in
+              app-specific storage on your device. This includes notification
+              content and related metadata, optional thumbnails, rules,
+              preferences, exclusions, and locally calculated history.
+            </p>
+            <p>
+              Notification history is kept for 15 days by default. In Settings,
+              you can choose 7, 15, 30, or 60 days. Older notification records
+              are removed during app use and cleanup. You can also clear inbox
+              history, delete rules or preferences, and reset filtering settings
+              from the app's Settings screen.
+            </p>
+            <p>
+              Other saved settings and rules remain on the device until you
+              delete or reset them, or remove the app. Android's app-specific
+              storage is removed when the app is uninstalled, subject to the
+              behavior of your device and any device-level backup or recovery
+              tools.
+            </p>
+            <p>
+              Your selected light, dark, or system theme is saved separately in
+              app preferences on the device.
+            </p>
+          </section>
+
+          <section id="sharing">
+            <h2>5. Collection and sharing</h2>
+            <p>
+              Notification content, filtering rules, preferences, exclusions,
+              and the summaries derived from notifications are processed and
+              stored on your device. Taario does not upload notification content
+              or app history to Taario servers, and does not sell this
+              information.
+            </p>
+            <p>
+              The Android app requests internet access, but Taario's
+              notification filtering and classification work on your device. The
+              app has no account sync or cloud service, and does not include
+              advertising, analytics, or crash-reporting services.
+            </p>
+            <p>
+              Android and the apps that post notifications have their own
+              privacy practices. Taario does not control what those apps include
+              in notifications or how Android handles system data.
+            </p>
+          </section>
+
+          <section id="services">
+            <h2>6. Third-party services</h2>
+            <p>
+              Taario uses Android's notification listener and app storage
+              features. It also uses Google's LiteRT runtime with a
+              classification model included in the app. Classification runs on
+              your device; notification content is not sent to Google for
+              classification.
+            </p>
+            <p>
+              Taario currently has no advertising service, including AdMob, and
+              no third-party analytics or crash-reporting service.
+            </p>
+          </section>
+
+          <section id="permissions">
+            <h2>7. Permissions</h2>
+            <ul class="permission-list">
+              <li>
+                <strong>Notification Access:</strong> lets Taario read and
+                process notifications so filtering and inbox features can work.
+                You grant and revoke this through Android Settings.
+              </li>
+              <li>
+                <strong>Internet access:</strong> Android lists this permission
+                for Taario. Notification filtering and classification are
+                performed on your device; Taario does not use internet access to
+                upload notification content or app history.
+              </li>
+              <li>
+                <strong>Installed app information:</strong> Taario can read
+                launcher app names and package identifiers to let you choose app
+                exclusions and display notification sources. This is provided
+                through Android package visibility, not a request to read all
+                files on your device.
+              </li>
+            </ul>
+            <p>
+              Taario does not request broad access to all files on your device.
+            </p>
+          </section>
+
+          <section id="children">
+            <h2>8. Children's Privacy</h2>
+            <p>
+              Taario is a general-purpose application and does not impose an age
+              restriction on its use. The same privacy practices apply to all
+              users, regardless of age.
+            </p>
+            <p>
+              Notification content is processed and stored locally on the user's
+              device and is not uploaded to Taario's servers.
+            </p>
+          </section>
+          <section id="security">
+            <h2>9. Security</h2>
+            <p>
+              Taario stores its database and preferences in Android app-specific
+              storage. Android backup for Taario app data is disabled. Taario
+              does not add a separate encryption layer to its local database.
+              Protect your device with a screen lock and keep Android up to
+              date.
+            </p>
+            <p>
+              Taario may write technical diagnostic information, such as app
+              package names or notification system identifiers, to Android's
+              local system log. Taario does not upload these logs to its
+              servers.
+            </p>
+          </section>
+
+          <section id="changes">
+            <h2>10. Changes to this policy</h2>
+            <p>
+              We may update this policy when Taario's features or data practices
+              change. The latest version will appear on this page with an
+              updated date. Please check this page from time to time.
+            </p>
+          </section>
+
+          <section id="contact">
+            <h2>11. Contact</h2>
+            <p>
+              For questions about this policy or Taario's privacy practices,
+              contact the Taario team:
+            </p>
+            <div class="contact-card">
+              <p><strong>Privacy and support email</strong></p>
+              <p>
+                <a href="mailto:glideecosystem@gmail.com"
+                  >glideecosystem@gmail.com</a
+                >
+              </p>
+            </div>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <!-- <footer class="site-footer"> -->
+      <!-- <div class="footer-inner"> -->
+        <!-- <span class="footer-brand">Taario</span> -->
+        <!-- <span>© 2026 Taario. All rights reserved.</span> -->
+      <!-- </div> -->
+    <!-- </footer> -->
+  </body>
+</html>
